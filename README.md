@@ -1,6 +1,6 @@
 # BHR AI website
 
-The BHR AI site: one page, built with Next.js 14, TypeScript and Tailwind CSS. Live at https://bhr-ai.vercel.app.
+The BHR AI site: one page, built with Next.js 16, TypeScript and Tailwind CSS. Live at https://bhr-ai.vercel.app.
 
 ## Run it
 
