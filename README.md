@@ -1,19 +1,41 @@
-# BHR AI Landing Page
+# BHR AI website
 
-Single page Next.js 14 site. Monochrome editorial design with Instrument Serif display type, Schibsted Grotesk body, and IBM Plex Mono labels.
+The BHR AI site: one page, built with Next.js 14, TypeScript and Tailwind CSS. Live at https://bhr-ai.vercel.app.
 
-## Run locally
+## Run it
+
+```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:3000
+npm run build    # production build
+```
 
-## Deploy to Vercel
-1. Push this folder to a GitHub repo
-2. Import the repo at vercel.com/new
-3. Framework preset: Next.js (auto detected). No environment variables needed.
+## Where things are
 
-Or from the CLI: npx vercel
+| What | Where |
+| --- | --- |
+| All words, links and projects | `app/page.tsx` (the lists at the top) |
+| Styles | `app/globals.css` |
+| Opening scene and film | `components/HeroStage.tsx` |
+| Logo | `components/Mark.tsx` |
+| Silk pictures and the film | `public/silk` |
+| Project screenshots | `public/work` |
+| Title, description, share settings | `app/layout.tsx` |
 
-## Notes
-- Security headers (CSP, HSTS, nosniff, frame deny) are set in next.config.mjs
-- Contact links: mailto and WhatsApp deep link, no form, no backend
-- Update the email in app/page.tsx when the custom domain inbox is ready
+## The design
+
+BHR AI is red. Every project has a colour of its own and one sculpture half covered in silk, rendered in Blender.
+
+- `public/silk/<id>.webp` is the wide picture and `<id>-m.webp` the phone one.
+- `--floor` in `globals.css` is the colour each picture fades into on phones.
+- Type is Mona Sans (SIL Open Font License, in `app/fonts`).
+
+## Add a project
+
+1. Add an entry to `projects` in `app/page.tsx`.
+2. Add `<id>.webp` and `<id>-m.webp` to `public/silk`, and `<id>-d.webp` and `<id>-m.webp` screenshots to `public/work`.
+3. Add its `--floor` colour to `globals.css`.
+
+## Security headers
+
+Set in `next.config.mjs`. The content security policy only allows files from this site, so anything loaded from another host needs a rule there first.

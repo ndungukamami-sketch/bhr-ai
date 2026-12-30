@@ -1,69 +1,49 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
-import Backdrop from "@/components/Backdrop";
-import Cursor from "@/components/Cursor";
-import Nav from "@/components/Nav";
-import Preloader from "@/components/Preloader";
-import ScrollProgress from "@/components/ScrollProgress";
+
+const mona = localFont({
+  src: "./fonts/mona-sans-latin.woff2",
+  weight: "200 900",
+  declarations: [{ prop: "font-stretch", value: "75% 125%" }],
+  variable: "--font-mona",
+});
+
+const title = "BHR AI | AI systems, built to fit";
+const description =
+  "Custom AI agents, fine tuned models, RAG pipelines, reporting dashboards, and full stack web and app development. Built in Nairobi, serving teams everywhere.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bhr-ai.vercel.app"),
-  title: "BHR AI — AI systems, built to fit",
-  description:
-    "Custom AI agents, fine tuned models, RAG pipelines, and full stack web and app development. Built in Nairobi, serving teams everywhere.",
+  title,
+  description,
   keywords: [
     "AI agency Nairobi",
     "MCP integrations",
     "RAG pipelines",
     "fine tuned models",
     "AI agents Kenya",
+    "M-Pesa Daraja integration",
+    "monitoring and evaluation dashboards Kenya",
   ],
-  openGraph: {
-    title: "BHR AI — AI systems, built to fit",
-    description:
-      "Custom AI agents, fine tuned models, RAG pipelines, and full stack product work. Built in Nairobi.",
-    type: "website",
-    locale: "en_US",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "BHR AI — AI systems, built to fit",
-    description:
-      "Custom AI agents, fine tuned models, RAG pipelines, and full stack product work.",
-  },
+  openGraph: { title, description, type: "website", locale: "en_GB", url: "/", siteName: "BHR AI" },
+  twitter: { card: "summary_large_image", title, description },
 };
+
+export const viewport: Viewport = { themeColor: "#c10f18" };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={mona.variable}>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: "document.documentElement.classList.add('js')",
-          }}
-        />
-        <meta name="theme-color" content="#050507" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&family=Schibsted+Grotesk:wght@300;400;500;700;900&display=swap"
-          rel="stylesheet"
-        />
+        {/* Without JavaScript there is no film, so show the finished scene straight away. */}
+        <noscript>
+          <style>{`.stage .draped{opacity:1}.stage .flood{-webkit-mask:none;mask:none}`}</style>
+        </noscript>
       </head>
-      <body className="font-body grain antialiased">
-        <Preloader />
-        <Backdrop />
-        <Cursor />
-        <ScrollProgress />
-        <Nav />
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
