@@ -3,7 +3,7 @@ import HeroStage from "@/components/HeroStage";
 import { Logo } from "@/components/Mark";
 
 const WHATSAPP_URL = "https://wa.me/254721287760";
-const EMAIL = "agencybh01@gmail.com";
+const EMAIL = "ndungukamami@gmail.com";
 const whatsappWith = (text: string) => `${WHATSAPP_URL}?text=${encodeURIComponent(text)}`;
 const RATE_CARD_URL = whatsappWith("Hi Mark, please send me the rate card for AI video ads.");
 const DASHBOARD_URL = whatsappWith("Hi Mark, we need a dashboard for our reporting.");
